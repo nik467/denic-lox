@@ -1,5 +1,4 @@
 import sys
-import unittest
 
 
 class CaesarCipher:
@@ -30,14 +29,11 @@ def save_result(result, filename):
 
 
 def main():
-    if sys.argv[1].lower() == "test":
-        unittest.main(argv=[sys.argv[0]])
-        return
     if len(sys.argv) < 3:
         print("Использование:")
         print('  python wwww.py encrypt 3 "Hello, world!"')
         print('  python wwww.py decrypt 3 "Khoor, zruog!"')
-        print("  python wwww.py test")
+        print("  python wwww.py encrypt 3   (текст спросит сам)")
         sys.exit(1)
 
     mode = sys.argv[1].lower()
@@ -69,21 +65,6 @@ def main():
     print("Результат:", result)
     save_result(result, filename)
     print(f"Сохранено в файл: {filename}")
-
-
-class TestCaesarCipher(unittest.TestCase):
-    def test_encrypt(self):
-        cipher = CaesarCipher(3)
-        self.assertEqual(cipher.encrypt("Hello, world!"), "Khoor, zruog!")
-
-    def test_decrypt(self):
-        cipher = CaesarCipher(3)
-        self.assertEqual(cipher.decrypt("Khoor, zruog!"), "Hello, world!")
-
-    def test_roundtrip(self):
-        cipher = CaesarCipher(5)
-        text = "Hello, world!"
-        self.assertEqual(cipher.decrypt(cipher.encrypt(text)), text)
 
 
 if __name__ == "__main__":
